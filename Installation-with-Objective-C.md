@@ -30,15 +30,17 @@ Don't forget to put use_modular_headers! at top of the Podfile in objective-c pr
 #### 3. Start chat
 
 Just call this function inside your own trigger function
-```objc
-- (IBAction)btnClick:(id)sender {
-    [Erxes startWithUserEmailWithEmail:@"test@test.com"];
-}
-```
-If your application has already registered user provide info with this function
 
 ```objc
 - (IBAction)btnClick:(id)sender {
     [Erxes start];
+}
+```
+
+If your application has already registered user provide info with this function
+
+```objc
+- (IBAction)btnClick:(id)sender {
+    [Erxes startWithUserEmailWithEmail:@"test@test.com"];
 }
 ```
