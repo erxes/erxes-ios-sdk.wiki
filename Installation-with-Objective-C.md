@@ -1,17 +1,23 @@
 ## Installation
 
-```ruby
-pod 'ErxesSDK', :git => 'https://github.com/erxes/erxes-ios-sdk.git'
-```
-put this line at top of the Podfile
-
+#### 1. Add 'ErxesSdk' to your podfile and run pod install
 ```ruby
 use_modular_headers!
-```
 
-```objc
-@import ErxesSDK;
+target '<Your Target Name>' do
+    pod 'ErxesSDK'
+end
 ```
+<blockquote>
+Don't forget to put use_modular_headers! at top of the Podfile in objective-c projects
+</blockquote>
+
+#### 2. In your AppDelegate config basic properties of ErxesSDK
+
+- brandCode - generated unique code of your brand
+- apiHost - erxes-widgets-api server url
+- subsHost - erxes-api subscription url
+- uploadUrl - erxes-api server url
 
 ```objc
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
@@ -21,12 +27,16 @@ use_modular_headers!
 }
 ```
 
+#### 3. Start chat
+
+Just call this function inside your own trigger function
 ```objc
 - (IBAction)btnClick:(id)sender {
     [Erxes startWithUserEmailWithEmail:@"test@test.com"];
 }
 ```
-or
+If your application has already registered user provide info with this function
+
 ```objc
 - (IBAction)btnClick:(id)sender {
     [Erxes start];
