@@ -1,6 +1,6 @@
 
 ## Installation
-#### 1. Add 'ErxesSdk' to your podfile and run pod install
+#### 1. Add 'ErxesSdk' to your podfile and run `pod install`
 ```ruby
 target '<Your Target Name>' do
     pod 'ErxesSDK'
