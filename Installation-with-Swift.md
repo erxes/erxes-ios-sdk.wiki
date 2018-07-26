@@ -1,30 +1,41 @@
 
 ## Installation
-
+#### 1. Add 'ErxesSdk' to your podfile and run pod install
 ```ruby
-pod 'ErxesSDK', :git => 'https://github.com/erxes/erxes-ios-sdk.git'
+target '<Your Target Name>' do
+    pod 'ErxesSDK'
+end
 ```
+#### 2. In your AppDelegate config basic properties of ErxesSDK
 
-```swift
-import ErxesSDK
-```
+- brandCode - generated unique code of your brand
+- apiHost - erxes-widgets-api server url
+- subsHost - erxes-api subscription url
+- uploadUrl - erxes-api server url
 
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
-    Erxes.setBrandCode(brandCode: "YOUR_BRAND_CODE")
-    Erxes.setHosts(apiHost: "ERXES_API_HOST", subsHost: "ERXES_SUBSCRIPTION_HOST")
+    Erxes.setBrandCode(code: "YDEdKj")
+    Erxes.setHosts(apiHost: "http://localhost:3100/graphql",
+            subsHost: "ws://localhost:3300/subscriptions",
+            uploadUrl: "http://localhost:3300/upload-file")
     return true
 }
 ```
+
+#### 3. Start chat
+
+Just call this function inside your own trigger function
+```swift
+@IBAction func btnClick(){
+    Erxes.start()
+}
+```
+If your application has already registered user provide info with this function
 
 ```swift
 @IBAction func btnClick(){
     Erxes.startWithUserEmail(email: "tester@test.com")
 }
 ```
-or
-```swift
-@IBAction func btnClick(){
-    Erxes.start()
-}
-```
+
