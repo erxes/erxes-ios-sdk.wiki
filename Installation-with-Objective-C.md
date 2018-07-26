@@ -12,7 +12,7 @@ end
 Don't forget to put use_modular_headers! at top of the Podfile in objective-c projects
 </blockquote>
 
-#### 2. In your AppDelegate config basic properties of ErxesSDK
+#### 2. Config basic properties of ErxesSDK in your AppDelegate 
 
 - brandCode - generated unique code of your brand
 - apiHost - erxes-widgets-api server url
