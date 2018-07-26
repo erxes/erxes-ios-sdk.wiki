@@ -21,8 +21,10 @@ Don't forget to put use_modular_headers! at top of the Podfile in objective-c pr
 
 ```objc
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-    [Erxes setBrandCodeWithBrandCode:@"YOUR_BRAND_CODE"];
-    [Erxes setHostsWithApiHost:@"ERXES_API_HOST" subsHost:@"ERXES_SUBSCRIPTION_HOST"];
+    [Erxes setBrandCodeWithBrandCode:@"YDEdKj"];
+    [Erxes setHostsWithApiHost:@"http://localhost:3100/graphql"
+           subsHost:@"ws://localhost:3300/subscriptions" 
+           uploadUrl: "http://localhost:3300/upload-file"];
     return YES;
 }
 ```
