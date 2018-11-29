@@ -35,7 +35,10 @@ If your application has already registered user provide info with this function
 
 ```swift
 @IBAction func btnClick(){
-    Erxes.startWithUserEmail(email: "tester@test.com")
+    var data = [String : Any]()
+    data["firstName"] = "Altantgerel"
+    data["lastName"] = "Purev-Yondon"
+    Erxes.start(email: "purevyondon.a@nmma.co", phone: "88998899", data: data)
 }
 ```
 
