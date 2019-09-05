@@ -7,18 +7,30 @@ target '<Your Target Name>' do
 end
 ```
 #### 2. In your AppDelegate config basic properties of ErxesSDK
-
+Opensource version:
 - brandCode - generated unique code of your brand
-- apiHost - erxes-widgets-api server url
-- subsHost - erxes-api subscription url
-- uploadUrl - erxes-api server url
+- erxesWidgetsApiUrl - erxes-widgets-api url
+- erxesApiUrl - erxes-api url
+
 
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
-    Erxes.setBrandCode(code: "YDEdKj")
-    Erxes.setHosts(apiHost: "http://localhost:3100/graphql",
-            subsHost: "ws://localhost:3300/subscriptions",
-            uploadUrl: "http://localhost:3300/upload-file")
+    Erxes.setup(erxesWidgetsApiUrl: "http://localhost:3100",
+                    erxesApiUrl: "http://localhost:3300",
+                    brandCode: "brandCode")
+    return true
+}
+```
+
+Saas version:
+- brandCode - generated unique code of your brand
+- companyName - Your registered company name
+
+
+
+```swift
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
+    Erxes.setupSaas(companyName: "companyName", brandCode: "brandCode")
     return true
 }
 ```
@@ -35,10 +47,9 @@ If your application has already registered user provide info with this function
 
 ```swift
 @IBAction func btnClick(){
-    var data = [String : Any]()
-    data["firstName"] = "Altantgerel"
-    data["lastName"] = "Purev-Yondon"
-    Erxes.start(email: "purevyondon.a@nmma.co", phone: "88998899", data: data)
+    var messengerData = [String:Any]()
+    messengerData["user data key"] = "value"
+    Erxes.start(data: messengerData)
 }
 ```
 
