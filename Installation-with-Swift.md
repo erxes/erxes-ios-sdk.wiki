@@ -41,11 +41,5 @@ Just call this function inside your own trigger function
     Erxes.start()
 }
 ```
-If your application has already registered user provide info with this function
 
-```swift
-@IBAction func btnClick(){
-    Erxes.start()
-}
-```
 
