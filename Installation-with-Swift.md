@@ -9,14 +9,12 @@ end
 #### 2. In your AppDelegate config basic properties of ErxesSDK
 Opensource version:
 - brandCode - generated unique code of your brand
-- erxesWidgetsApiUrl - erxes-widgets-api url
 - erxesApiUrl - erxes-api url
 
 
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
-    Erxes.setup(erxesWidgetsApiUrl: "http://localhost:3100",
-                    erxesApiUrl: "http://localhost:3300",
+    Erxes.setup(erxesApiUrl: "http://localhost:3300",
                     brandCode: "brandCode")
     return true
 }
@@ -47,9 +45,7 @@ If your application has already registered user provide info with this function
 
 ```swift
 @IBAction func btnClick(){
-    var messengerData = [String:Any]()
-    messengerData["user data key"] = "value"
-    Erxes.start(data: messengerData)
+    Erxes.start()
 }
 ```
 
