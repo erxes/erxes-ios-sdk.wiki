@@ -1,6 +1,6 @@
 ## Installation
 
-#### 1. Add 'ErxesSdk' to your podfile and run `pod install`
+#### 1. Add "ENV['SWIFT_VERSION'] = '5'" on top of your podfile then add 'ErxesSdk' to your podfile and run `pod install`
 ```ruby
 use_modular_headers!
 
