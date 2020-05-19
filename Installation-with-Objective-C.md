@@ -15,16 +15,12 @@ Don't forget to put use_modular_headers! at top of the Podfile in objective-c pr
 #### 2. Config basic properties of ErxesSDK in your AppDelegate 
 
 - brandCode - generated unique code of your brand
-- apiHost - erxes-widgets-api server url
-- subsHost - erxes-api subscription url
-- uploadUrl - erxes-api server url
+- apiHost - erxes-api server url
+
 
 ```objc
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-    [Erxes setBrandCodeWithBrandCode:@"YDEdKj"];
-    [Erxes setHostsWithApiHost:@"http://localhost:3100/graphql"
-           subsHost:@"ws://localhost:3300/subscriptions" 
-           uploadUrl: "http://localhost:3300/upload-file"];
+    [Erxes setupWithErxesApiUrl:@"erxesApiUrl" brandId:@"brandCode"];
     return YES;
 }
 ```
@@ -41,8 +37,3 @@ Just call this function inside your own trigger function
 
 If your application has already registered user provide info with this function
 
-```objc
-- (IBAction)btnClick:(id)sender {
-    [Erxes startWithUserEmailWithEmail:@"test@test.com"];
-}
-```
